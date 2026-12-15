@@ -86,7 +86,7 @@ body{background:var(--bg);color:var(--text);font-family:-apple-system,BlinkMacSy
 </div></div></div>
 <div class="page" id="pg9">
 <div class="slide-slot"><div class="slide"><img class="base" width="1600" height="900" data-src="pages/page-09-keyrev.webp" alt="第9页">
-<video class="ov" style="left:14.58%;top:19.91%;width:70.78%;height:70.83%" data-src="media/videos/p09-pingpong.mp4" muted loop playsinline preload="metadata"></video>
+<video class="ov" style="left:14.58%;top:19.91%;width:70.78%;height:70.83%" data-src="media/videos/p09-pingpong.mp4" data-poster="media/videos/p09-pingpong-poster.jpg" muted loop playsinline preload="metadata"></video>
 </div></div></div>
 <div class="page" id="pg10">
 <div class="slide-slot"><div class="slide"><img class="base" width="1600" height="900" data-src="pages/page-10-keyrev.webp" alt="第10页">
@@ -262,18 +262,32 @@ function lbv(src){
   l.classList.add('on');
 }
 var slidePreloads = new Map();
+var replayBuffer = new Set();
+var replayLimit = 6;
 function loadSlideImages(page, priority){
   page.querySelectorAll('img[data-src]').forEach(function(img){
     img.fetchPriority = priority;
     if(!img.hasAttribute('src')) img.src = img.getAttribute('data-src');
   });
 }
-function releaseSlide(page){
+function unloadVideo(v){
+  v.pause();
+  v.removeAttribute('src');
+  v.preload = 'metadata';
+  v.load();
+}
+function releaseSlide(page, keepForReplay){
   page.querySelectorAll('video.ov[src]').forEach(function(v){
     v.pause();
-    v.removeAttribute('src');
-    v.preload = 'metadata';
-    v.load();
+    if(keepForReplay && !v.error && v.readyState>=2 && v.networkState===1 &&
+       v.buffered.length===1 && v.buffered.start(0)<=0.1 && v.buffered.end(0)>=v.duration-0.1){
+      replayBuffer.add(v);
+      if(replayBuffer.size>replayLimit){
+        var oldest = replayBuffer.values().next().value;
+        replayBuffer.delete(oldest);
+        unloadVideo(oldest);
+      }
+    }else if(!replayBuffer.has(v)) unloadVideo(v);
   });
   page.querySelectorAll('img[data-src][src]').forEach(function(img){
     if(!img.complete) img.removeAttribute('src');
@@ -328,7 +342,7 @@ function showSlide(n){
   var pg=document.getElementById('pg'+route[n].n);
   var previous=document.querySelector('#stage .page.on');
   if(previous!==pg){
-    if(previous) releaseSlide(previous);
+    if(previous) releaseSlide(previous, true);
     var upcoming = route.slice(n+1);
     slidePreloads.forEach(function(ready,page){
       if(page===pg){slidePreloads.delete(page);return;}
@@ -354,6 +368,8 @@ function showSlide(n){
 function startOverlays(page){
   page.querySelectorAll('video.ov').forEach(function(v){
     var src = v.getAttribute('data-src');
+    if(v.dataset.poster && !v.poster) v.poster = v.dataset.poster;
+    if(replayBuffer.delete(v)) v.currentTime = 0;
     if(v.getAttribute('src')!==src) v.src = src;
     if (v.getAttribute('data-audio') === 'on') {
       v.muted = false;
