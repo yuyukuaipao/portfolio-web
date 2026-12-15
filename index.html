@@ -23,7 +23,7 @@ body{background:var(--bg);color:var(--text);font-family:-apple-system,BlinkMacSy
 .ph .txtbtn:hover{color:var(--accent);border-color:var(--accent)}
 /* slide: render image + absolute overlays */
 .slide{position:relative;width:100%;border-radius:12px;overflow:hidden;border:1px solid var(--line);background:#fff}
-.slide>img.base{width:100%;display:block;position:relative;z-index:1}
+.slide>img.base{width:100%;height:auto;display:block;position:relative;z-index:1}
 .slide video.ov{position:absolute;object-fit:cover;z-index:2;background:#000;border-radius:3px}
 .slide video.bgov{filter:blur(14px);outline:none;background:transparent;object-fit:fill}
 #pg23 .panel-clip{position:absolute;inset:0;z-index:2;pointer-events:none;clip-path:inset(8.78% 3.81% 8.88% 3.75% round 1.63% / 3.25%)}
@@ -61,37 +61,37 @@ body{background:var(--bg);color:var(--text);font-family:-apple-system,BlinkMacSy
 <div id="app">
   <div id="stage">
 <div class="page" id="pg1"><div class="ph"><span class="num">P01</span><h2>HELLO · 封面</h2><span class="txtbtn" onclick="toggleDrawer(1)">本页文字</span></div>
-<div class="slide-slot"><div class="slide"><img class="base" src="pages/page-01-yuxue.png" alt="第1页：于雪的简历">
+<div class="slide-slot"><div class="slide"><img class="base" width="1600" height="900" src="pages/page-01-yuxue.png" alt="第1页：于雪的简历">
 </div></div></div>
 <div class="page" id="pg2"><div class="ph"><span class="num">P02</span><h2>我是谁 · 小鳕</h2><span class="txtbtn" onclick="toggleDrawer(2)">本页文字</span></div>
-<div class="slide-slot"><div class="slide"><img class="base" src="pages/page-02.jpg" alt="第2页">
+<div class="slide-slot"><div class="slide"><img class="base" width="1600" height="900" data-src="pages/page-02.jpg" alt="第2页">
 </div></div></div>
 <div class="page" id="pg3"><div class="ph"><span class="num">P03</span><h2>商业化广告 · 总览</h2><span class="txtbtn" onclick="toggleDrawer(3)">本页文字</span></div>
-<div class="slide-slot"><div class="slide"><img class="base" src="pages/page-03.jpg" alt="第3页">
+<div class="slide-slot"><div class="slide"><img class="base" width="1600" height="900" data-src="pages/page-03.jpg" alt="第3页">
 </div></div></div>
 <div class="page" id="pg4"><div class="ph"><span class="num">P04</span><h2>AI 短片 · 剧本设定</h2><span class="txtbtn" onclick="toggleDrawer(4)">本页文字</span></div>
-<div class="slide-slot"><div class="slide"><img class="base" src="pages/page-04.jpg" alt="第4页">
+<div class="slide-slot"><div class="slide"><img class="base" width="1600" height="900" data-src="pages/page-04.jpg" alt="第4页">
 </div></div></div>
 <div class="page" id="pg5"><div class="ph"><span class="num">P05</span><h2>短剧正片 · 播放页</h2><span class="txtbtn" onclick="toggleDrawer(5)">本页文字</span></div>
-<div class="slide-slot"><div class="slide"><img class="base" src="pages/page-05-keyrev.webp" alt="第5页">
+<div class="slide-slot"><div class="slide"><img class="base" width="1600" height="900" data-src="pages/page-05-keyrev.webp" alt="第5页">
 <video class="ov" style="left:19.50%;top:26.22%;width:61.00%;height:61.11%;border-radius:0" data-src="media/videos/v018_____________-3_______5________-9140.mp4" data-audio="on" controls loop playsinline preload="metadata"></video>
 </div></div></div>
 <div class="page" id="pg6"><div class="ph"><span class="num">P06</span><h2>AI 生成一场戏 · 剧本</h2><span class="txtbtn" onclick="toggleDrawer(6)">本页文字</span></div>
-<div class="slide-slot"><div class="slide"><img class="base" src="pages/page-06.jpg" alt="第6页">
+<div class="slide-slot"><div class="slide"><img class="base" width="1600" height="900" data-src="pages/page-06.jpg" alt="第6页">
 </div></div></div>
 <div class="page" id="pg7"><div class="ph"><span class="num">P07</span><h2>短剧正片 · 播放</h2><span class="txtbtn" onclick="toggleDrawer(7)">本页文字</span></div>
-<div class="slide-slot"><div class="slide"><img class="base" src="pages/page-07.jpg" alt="第7页">
+<div class="slide-slot"><div class="slide"><img class="base" width="1600" height="900" data-src="pages/page-07.jpg" alt="第7页">
 <video class="ov" style="left:0.0%;top:0.0%;width:100.0%;height:100.0%" data-src="media/videos/v040_11___3____4_-9554.mp4" data-audio="on" controls loop playsinline preload="metadata"></video>
 </div></div></div>
 <div class="page" id="pg8"><div class="ph"><span class="num">P08</span><h2>AIGC 形象与场景 · 设计思路</h2><span class="txtbtn" onclick="toggleDrawer(8)">本页文字</span></div>
-<div class="slide-slot"><div class="slide"><img class="base" src="pages/page-08.jpg" alt="第8页">
+<div class="slide-slot"><div class="slide"><img class="base" width="1600" height="900" data-src="pages/page-08.jpg" alt="第8页">
 </div></div></div>
 <div class="page" id="pg9"><div class="ph"><span class="num">P09</span><h2>AIGC 形象设计</h2><span class="txtbtn" onclick="toggleDrawer(9)">本页文字</span></div>
-<div class="slide-slot"><div class="slide"><img class="base" src="pages/page-09-keyrev.webp" alt="第9页">
+<div class="slide-slot"><div class="slide"><img class="base" width="1600" height="900" data-src="pages/page-09-keyrev.webp" alt="第9页">
 <video class="ov" style="left:14.58%;top:19.91%;width:70.78%;height:70.83%" data-src="media/videos/p09-pingpong.mp4" muted loop playsinline preload="metadata"></video>
 </div></div></div>
 <div class="page" id="pg10"><div class="ph"><span class="num">P10</span><h2>AIGC 场景设计（视频）</h2><span class="txtbtn" onclick="toggleDrawer(10)">本页文字</span></div>
-<div class="slide-slot"><div class="slide"><img class="base" src="pages/page-10-keyrev.webp" alt="第10页">
+<div class="slide-slot"><div class="slide"><img class="base" width="1600" height="900" data-src="pages/page-10-keyrev.webp" alt="第10页">
 <video class="ov" style="left:9.32%;top:28.98%;width:26.93%;height:26.94%" data-src="media/videos/v008____________________5________-10411.mp4" muted loop playsinline preload="metadata"></video>
 <video class="ov" style="left:36.56%;top:28.98%;width:26.93%;height:26.85%" data-src="media/videos/v033____________________16________-9039.mp4" muted loop playsinline preload="metadata"></video>
 <video class="ov" style="left:63.8%;top:28.98%;width:26.88%;height:26.94%" data-src="media/videos/v021____________________15________-9046.mp4" muted loop playsinline preload="metadata"></video>
@@ -100,33 +100,33 @@ body{background:var(--bg);color:var(--text);font-family:-apple-system,BlinkMacSy
 <video class="ov" style="left:63.8%;top:56.57%;width:26.93%;height:26.76%" data-src="media/videos/v042_11___4____1_-10238.mp4" muted loop playsinline preload="metadata"></video>
 </div></div></div>
 <div class="page" id="pg11"><div class="ph"><span class="num">P11</span><h2>武侠角色 · 动态影像</h2><span class="txtbtn" onclick="toggleDrawer(11)">本页文字</span></div>
-<div class="slide-slot"><div class="slide"><img class="base" src="pages/page-11-keyrev.webp" alt="第11页">
+<div class="slide-slot"><div class="slide"><img class="base" width="1600" height="900" data-src="pages/page-11-keyrev.webp" alt="第11页">
 <video class="ov" style="left:36.70%;top:29.22%;width:53.80%;height:54.00%;border-radius:0" data-src="media/videos/v005____________________10__________2_-10708.mp4" muted loop playsinline preload="metadata"></video>
 </div></div></div>
 <div class="page" id="pg12"><div class="ph"><span class="num">P12</span><h2>AIGC 广告片段（视频）</h2><span class="txtbtn" onclick="toggleDrawer(12)">本页文字</span></div>
-<div class="slide-slot"><div class="slide"><img class="base" src="pages/page-12-keyrev.webp" alt="第12页">
+<div class="slide-slot"><div class="slide"><img class="base" width="1600" height="900" data-src="pages/page-12-keyrev.webp" alt="第12页">
 <video class="ov" style="left:50.16%;top:35.93%;width:41.41%;height:41.39%" data-src="media/videos/v017_____________-3_______7-10725.mp4" muted loop playsinline preload="metadata"></video>
 <video class="ov" style="left:7.97%;top:35.93%;width:41.46%;height:41.39%" data-src="media/videos/v013_PR____________________62-10731.mp4" muted loop playsinline preload="metadata"></video>
 </div></div></div>
 <div class="page" id="pg13"><div class="ph"><span class="num">P13</span><h2>平面相关设计 · 总览</h2><span class="txtbtn" onclick="toggleDrawer(13)">本页文字</span></div>
-<div class="slide-slot"><div class="slide"><img class="base" src="pages/page-13.jpg" alt="第13页">
+<div class="slide-slot"><div class="slide"><img class="base" width="1600" height="900" data-src="pages/page-13.jpg" alt="第13页">
 </div></div></div>
 <div class="page" id="pg14"><div class="ph"><span class="num">P14</span><h2>土豆 · 情感化多场景</h2><span class="txtbtn" onclick="toggleDrawer(14)">本页文字</span></div>
-<div class="slide-slot"><div class="slide"><img class="base" src="pages/page-14-keyrev.webp" alt="第14页">
+<div class="slide-slot"><div class="slide"><img class="base" width="1600" height="900" data-src="pages/page-14-keyrev.webp" alt="第14页">
 </div></div></div>
 <div class="page" id="pg15"><div class="ph"><span class="num">P15</span><h2>人物拼贴海报</h2><span class="txtbtn" onclick="toggleDrawer(15)">本页文字</span></div>
-<div class="slide-slot"><div class="slide"><img class="base" src="pages/page-15-keyrev.webp" alt="第15页">
+<div class="slide-slot"><div class="slide"><img class="base" width="1600" height="900" data-src="pages/page-15-keyrev.webp" alt="第15页">
 </div></div></div>
 <div class="page" id="pg16"><div class="ph"><span class="num">P16</span><h2>太鼓对战小游戏</h2><span class="txtbtn" onclick="toggleDrawer(16)">本页文字</span></div>
-<div class="slide-slot"><div class="slide"><img class="base" src="pages/page-16-keyrev.webp" alt="第16页">
+<div class="slide-slot"><div class="slide"><img class="base" width="1600" height="900" data-src="pages/page-16-keyrev.webp" alt="第16页">
 <video class="ov" style="left:54.11%;top:17.59%;width:37.45%;height:74.44%" data-src="media/videos/v032_____________-________________________-______-16189.mp4" muted loop playsinline preload="metadata"></video>
 </div></div></div>
 <div class="page" id="pg17"><div class="ph"><span class="num">P17</span><h2>CHASING LIGHT · COLOR</h2><span class="txtbtn" onclick="toggleDrawer(17)">本页文字</span></div>
-<div class="slide-slot"><div class="slide"><img class="base" src="pages/page-17-keyrev.webp" alt="第17页">
+<div class="slide-slot"><div class="slide"><img class="base" width="1600" height="900" data-src="pages/page-17-keyrev.webp" alt="第17页">
 <video class="ov" style="left:6.82%;top:48.52%;width:31.35%;height:31.39%" data-src="media/videos/v014________2-18625.mp4" muted loop playsinline preload="metadata"></video>
 </div></div></div>
 <div class="page" id="pg18"><div class="ph"><span class="num">P18</span><h2>星光币 · UI 与动效</h2><span class="txtbtn" onclick="toggleDrawer(18)">本页文字</span></div>
-<div class="slide-slot"><div class="slide"><img class="base" src="pages/page-18-keyrev.webp" alt="第18页">
+<div class="slide-slot"><div class="slide"><img class="base" width="1600" height="900" data-src="pages/page-18-keyrev.webp" alt="第18页">
 <video class="ov" style="left:62.55%;top:41.3%;width:11.51%;height:9.81%" data-src="media/videos/v034________1-18322.mp4" muted loop playsinline preload="metadata"></video>
 <video class="ov" style="left:63.8%;top:54.63%;width:13.12%;height:14.35%" data-src="media/videos/v025_______-18326.mp4" muted loop playsinline preload="metadata"></video>
 <video class="ov" style="left:74.32%;top:54.63%;width:13.12%;height:14.35%" data-src="media/videos/v030_hongbao-18328.mp4" muted loop playsinline preload="metadata"></video>
@@ -138,7 +138,7 @@ body{background:var(--bg);color:var(--text);font-family:-apple-system,BlinkMacSy
 <video class="ov" style="left:87.55%;top:68.8%;width:5.47%;height:9.72%" data-src="media/videos/v012___180_180_____________-18341.mp4" muted loop playsinline preload="metadata"></video>
 </div></div></div>
 <div class="page" id="pg19"><div class="ph"><span class="num">P19</span><h2>星光币 · 游戏（推币机）</h2><span class="txtbtn" onclick="toggleDrawer(19)">本页文字</span></div>
-<div class="slide-slot"><div class="slide"><img class="base" src="pages/page-19-keyrev.webp" alt="第19页">
+<div class="slide-slot"><div class="slide"><img class="base" width="1600" height="900" data-src="pages/page-19-keyrev.webp" alt="第19页">
 <video class="ov" style="left:3.49%;top:68.61%;width:24.11%;height:26.39%" data-src="media/videos/v025_______-18326.mp4" muted loop playsinline preload="metadata"></video>
 <video class="ov" style="left:26.46%;top:68.61%;width:24.06%;height:26.39%" data-src="media/videos/v030_hongbao-18328.mp4" muted loop playsinline preload="metadata"></video>
 <video class="ov" style="left:49.48%;top:68.61%;width:24.06%;height:26.39%" data-src="media/videos/v020_jiangli-18329.mp4" muted loop playsinline preload="metadata"></video>
@@ -147,33 +147,33 @@ body{background:var(--bg);color:var(--text);font-family:-apple-system,BlinkMacSy
 <video class="ov" style="left:68.33%;top:20.65%;width:10.99%;height:42.22%" data-src="media/videos/v036_normal_vido-18520.mp4" muted loop playsinline preload="metadata"></video>
 </div></div></div>
 <div class="page" id="pg20"><div class="ph"><span class="num">P20</span><h2>增长裂变 · 弹窗实验</h2><span class="txtbtn" onclick="toggleDrawer(20)">本页文字</span></div>
-<div class="slide-slot"><div class="slide"><img class="base" src="pages/page-20-keyrev.png" alt="第20页">
+<div class="slide-slot"><div class="slide"><img class="base" width="1600" height="900" data-src="pages/page-20-keyrev.png" alt="第20页">
 <video class="ov bgov" style="left:0.0%;top:8.06%;width:100.0%;height:91.94%;z-index:0" data-src="media/videos/v037_______2026-09-07_20_22_41-20016.mp4" muted loop playsinline preload="metadata"></video>
-<img class="cardov" style="left:49.4%;top:50.9%;width:83.55%;height:auto;transform:translate(-50%,-50%)" src="media/cards/p20-card-row.png" alt="五张弹窗实验卡片">
+<img class="cardov" style="left:49.4%;top:50.9%;width:83.55%;height:auto;transform:translate(-50%,-50%)" data-src="media/cards/p20-card-row.png" alt="五张弹窗实验卡片">
 </div></div></div>
 <div class="page" id="pg21"><div class="ph"><span class="num">P21</span><h2>增长 · AI 弹窗实验</h2><span class="txtbtn" onclick="toggleDrawer(21)">本页文字</span></div>
-<div class="slide-slot"><div class="slide"><img class="base" src="pages/page-21-keyrev.webp" alt="第21页">
+<div class="slide-slot"><div class="slide"><img class="base" width="1600" height="900" data-src="pages/page-21-keyrev.webp" alt="第21页">
 <video class="ov" style="left:8.28%;top:30.19%;width:17.76%;height:56.2%" data-src="media/videos/v045_20176.mp4" muted loop playsinline preload="metadata"></video>
 </div></div></div>
 <div class="page" id="pg22"><div class="ph"><span class="num">P22</span><h2>增长 · 体系研究</h2><span class="txtbtn" onclick="toggleDrawer(22)">本页文字</span></div>
-<div class="slide-slot"><div class="slide"><img class="base" src="pages/page-22-keyrev.webp" alt="第22页">
+<div class="slide-slot"><div class="slide"><img class="base" width="1600" height="900" data-src="pages/page-22-keyrev.webp" alt="第22页">
 </div></div></div>
 <div class="page" id="pg23"><div class="ph"><span class="num">P23</span><h2>体验相关设计 · 总览</h2><span class="txtbtn" onclick="toggleDrawer(23)">本页文字</span></div>
-<div class="slide-slot"><div class="slide"><img class="base" src="pages/page-23.jpg" alt="第23页">
+<div class="slide-slot"><div class="slide"><img class="base" width="1600" height="900" data-src="pages/page-23.jpg" alt="第23页">
 <div class="panel-clip">
 <video class="ov" style="left:49.95%;top:34.54%;width:57.29%;height:57.31%" data-src="media/videos/p23-pingpong.mp4" muted loop playsinline preload="metadata"></video>
 </div>
 </div></div></div>
 <div class="page" id="pg24"><div class="ph"><span class="num">P24</span><h2>定海 DINGHAI · Coding System</h2><span class="txtbtn" onclick="toggleDrawer(24)">本页文字</span></div>
-<div class="slide-slot"><div class="slide"><img class="base" src="pages/page-24.jpg" alt="第24页">
+<div class="slide-slot"><div class="slide"><img class="base" width="1600" height="900" data-src="pages/page-24.jpg" alt="第24页">
 <video class="ov" style="left:43.91%;top:33.06%;width:46.88%;height:46.85%" data-src="media/videos/v015_____________-SC01-01-______-15486.mp4" muted loop playsinline preload="metadata"></video>
 <div class="screen-art" style="left:43.91%;top:33.06%;width:46.88%;height:46.85%">
-<img class="shade" src="media/p24/shade.png" alt="">
-<img class="dinghai" src="media/p24/dinghai.png" alt="定海 · CG数字内容创作解决方案 · Win 客户端、mac 客户端">
+<img class="shade" data-src="media/p24/shade.png" alt="">
+<img class="dinghai" data-src="media/p24/dinghai.png" alt="定海 · CG数字内容创作解决方案 · Win 客户端、mac 客户端">
 </div>
 </div></div></div>
 <div class="page" id="pg25"><div class="ph"><span class="num">P25</span><h2>定海 · 分支交付实践</h2><span class="txtbtn" onclick="toggleDrawer(25)">本页文字</span></div>
-<div class="slide-slot"><div class="slide"><img class="base" src="pages/page-25.jpg" alt="第25页">
+<div class="slide-slot"><div class="slide"><img class="base" width="1600" height="900" data-src="pages/page-25.jpg" alt="第25页">
 <video class="ov" style="left:6.61%;top:0.0%;width:31.56%;height:100.0%" data-src="media/videos/v027_lQbPJv-yin8c97UAALBPKusaII-MNQm4PB7ydtcA-15517.mp4" muted loop playsinline preload="metadata"></video>
 <video class="ov" style="left:40.21%;top:82.13%;width:17.55%;height:17.59%" data-src="media/videos/v031_2-15521.mp4" muted loop playsinline preload="metadata"></video>
 <video class="ov" style="left:40.21%;top:62.41%;width:17.55%;height:17.59%" data-src="media/videos/v041_3-15523.mp4" muted loop playsinline preload="metadata"></video>
@@ -182,47 +182,47 @@ body{background:var(--bg);color:var(--text);font-family:-apple-system,BlinkMacSy
 <video class="ov" style="left:40.21%;top:0.28%;width:17.6%;height:18.98%" data-src="media/videos/v001_8-15529.mp4" muted loop playsinline preload="metadata"></video>
 </div></div></div>
 <div class="page" id="pg26"><div class="ph"><span class="num">P26</span><h2>定海 · 系统演示</h2><span class="txtbtn" onclick="toggleDrawer(26)">本页文字</span></div>
-<div class="slide-slot"><div class="slide"><img class="base" src="pages/page-26.jpg" alt="第26页">
+<div class="slide-slot"><div class="slide"><img class="base" width="1600" height="900" data-src="pages/page-26.jpg" alt="第26页">
 <video class="ov" style="left:43.85%;top:36.57%;width:46.93%;height:43.24%" data-src="media/videos/v046_21044.mp4" muted loop playsinline preload="metadata"></video>
 </div></div></div>
 <div class="page" id="pg27"><div class="ph"><span class="num">P27</span><h2>定海 · 工作流演示</h2><span class="txtbtn" onclick="toggleDrawer(27)">本页文字</span></div>
-<div class="slide-slot"><div class="slide"><img class="base" src="pages/page-27-keyrev.webp" alt="第27页">
+<div class="slide-slot"><div class="slide"><img class="base" width="1600" height="900" data-src="pages/page-27-keyrev.webp" alt="第27页">
 <video class="ov" style="left:9.27%;top:25.09%;width:24.9%;height:32.5%" data-src="media/videos/v047_21058.mp4" muted loop playsinline preload="metadata"></video>
 <video class="ov" style="left:9.27%;top:56.76%;width:24.9%;height:12.78%" data-src="media/videos/v048_21064.mp4" muted loop playsinline preload="metadata"></video>
 <video class="ov" style="left:9.27%;top:69.44%;width:24.9%;height:16.3%" data-src="media/videos/v049_21078.mp4" muted loop playsinline preload="metadata"></video>
 </div></div></div>
 <div class="page" id="pg28"><div class="ph"><span class="num">P28</span><h2>定海 · 流程页</h2><span class="txtbtn" onclick="toggleDrawer(28)">本页文字</span></div>
-<div class="slide-slot"><div class="slide"><img class="base" src="pages/page-28-readable.webp" alt="第28页">
+<div class="slide-slot"><div class="slide"><img class="base" width="1600" height="900" data-src="pages/page-28-readable.webp" alt="第28页">
 </div></div></div>
 <div class="page" id="pg29"><div class="ph"><span class="num">P29</span><h2>定海 · coding 实践</h2><span class="txtbtn" onclick="toggleDrawer(29)">本页文字</span></div>
-<div class="slide-slot"><div class="slide"><img class="base" src="pages/page-29-keyrev.webp" alt="第29页">
+<div class="slide-slot"><div class="slide"><img class="base" width="1600" height="900" data-src="pages/page-29-keyrev.webp" alt="第29页">
 <video class="ov" style="left:77.4%;top:42.31%;width:21.77%;height:57.69%" data-src="media/videos/v050_21604.mp4" muted loop playsinline preload="metadata"></video>
 </div></div></div>
 <div class="page" id="pg30"><div class="ph"><span class="num">P30</span><h2>定海 · 流程页</h2><span class="txtbtn" onclick="toggleDrawer(30)">本页文字</span></div>
-<div class="slide-slot"><div class="slide"><img class="base" src="pages/page-30-keyrev.webp" alt="第30页">
+<div class="slide-slot"><div class="slide"><img class="base" width="1600" height="900" data-src="pages/page-30-keyrev.webp" alt="第30页">
 </div></div></div>
 <div class="page" id="pg31"><div class="ph"><span class="num">P31</span><h2>定海 · 系统演示</h2><span class="txtbtn" onclick="toggleDrawer(31)">本页文字</span></div>
-<div class="slide-slot"><div class="slide"><img class="base" src="pages/page-31-keyrev.webp" alt="第31页">
+<div class="slide-slot"><div class="slide"><img class="base" width="1600" height="900" data-src="pages/page-31-keyrev.webp" alt="第31页">
 <video class="ov" style="left:67.92%;top:43.06%;width:31.15%;height:55.46%" data-src="media/videos/v051_21761.mp4" muted loop playsinline preload="metadata"></video>
 </div></div></div>
 <div class="page" id="pg32"><div class="ph"><span class="num">P32</span><h2>定海 · 流程页</h2><span class="txtbtn" onclick="toggleDrawer(32)">本页文字</span></div>
-<div class="slide-slot"><div class="slide"><img class="base" src="pages/page-32-keyrev.webp" alt="第32页">
+<div class="slide-slot"><div class="slide"><img class="base" width="1600" height="900" data-src="pages/page-32-keyrev.webp" alt="第32页">
 </div></div></div>
 <div class="page" id="pg33"><div class="ph"><span class="num">P33</span><h2>定海 · 以前的设计 coding 逻辑</h2><span class="txtbtn" onclick="toggleDrawer(33)">本页文字</span></div>
-<div class="slide-slot"><div class="slide"><img class="base" src="pages/page-33-keyrev.webp" alt="第33页">
+<div class="slide-slot"><div class="slide"><img class="base" width="1600" height="900" data-src="pages/page-33-keyrev.webp" alt="第33页">
 <video class="ov" style="left:53.39%;top:32.13%;width:36.09%;height:33.8%" data-src="media/videos/v022_______2026-09-06_14_57_37-16484.mp4" muted loop playsinline preload="metadata"></video>
 </div></div></div>
 <div class="page" id="pg34"><div class="ph"><span class="num">P34</span><h2>定海 · 现在的流程</h2><span class="txtbtn" onclick="toggleDrawer(34)">本页文字</span></div>
-<div class="slide-slot"><div class="slide"><img class="base" src="pages/page-34-keyrev.webp" alt="第34页">
+<div class="slide-slot"><div class="slide"><img class="base" width="1600" height="900" data-src="pages/page-34-keyrev.webp" alt="第34页">
 <video class="ov" style="left:66.35%;top:26.48%;width:23.33%;height:20.74%" data-src="media/videos/v035_______2026-09-07_20_57_06-16761.mp4" muted loop playsinline preload="metadata"></video>
 </div></div></div>
 <div class="page" id="pg35"><div class="ph"><span class="num">P35</span><h2>SKILL · 设计基因提取</h2><span class="txtbtn" onclick="toggleDrawer(35)">本页文字</span></div>
-<div class="slide-slot"><div class="slide"><img class="base" src="pages/page-35-keyrev.webp" alt="第35页">
+<div class="slide-slot"><div class="slide"><img class="base" width="1600" height="900" data-src="pages/page-35-keyrev.webp" alt="第35页">
 <video class="ov" style="left:12.86%;top:27.87%;width:14.64%;height:12.87%" data-src="media/videos/v004_______2026-09-05_17_35_44-17728.mp4" muted loop playsinline preload="metadata"></video>
 <video class="ov" style="left:12.86%;top:73.43%;width:14.64%;height:14.63%" data-src="media/videos/v016_VIDEO__1_-19990.mp4" muted loop playsinline preload="metadata"></video>
 </div></div></div>
 <div class="page" id="pg36"><div class="ph"><span class="num">P36</span><h2>现在 · HTML+SKILL 线上设计系统</h2><span class="txtbtn" onclick="toggleDrawer(36)">本页文字</span></div>
-<div class="slide-slot"><div class="slide"><img class="base" src="pages/page-36-keyrev.webp" alt="第36页">
+<div class="slide-slot"><div class="slide"><img class="base" width="1600" height="900" data-src="pages/page-36-keyrev.webp" alt="第36页">
 <video class="ov" style="left:70.68%;top:19.63%;width:20.47%;height:18.7%" data-src="media/videos/v039_skill_________2-18793.mp4" muted loop playsinline preload="metadata"></video>
 <video class="ov" style="left:70.68%;top:42.96%;width:20.47%;height:18.15%" data-src="media/videos/v009_______2026-09-06_19_53_25-18253.mp4" muted loop playsinline preload="metadata"></video>
 <video class="ov" style="left:9.17%;top:22.5%;width:20.47%;height:18.06%" data-src="media/videos/p36-enterprise-management.mp4" muted loop playsinline preload="metadata"></video>
@@ -230,7 +230,7 @@ body{background:var(--bg);color:var(--text);font-family:-apple-system,BlinkMacSy
 <video class="ov" style="left:9.17%;top:45.65%;width:20.47%;height:18.06%" data-src="media/videos/p36-org-management.mp4" muted loop playsinline preload="metadata"></video>
 </div></div></div>
 <div class="page" id="pg37"><div class="ph"><span class="num">P37</span><h2>感谢</h2><span class="txtbtn" onclick="toggleDrawer(37)">本页文字</span></div>
-<div class="slide-slot"><div class="slide"><img class="base" src="pages/page-37.png" alt="第37页">
+<div class="slide-slot"><div class="slide"><img class="base" width="1600" height="900" data-src="pages/page-37.png" alt="第37页">
 </div></div></div>
 </div>
   <div id="nav">
@@ -272,6 +272,7 @@ function go(step){
   document.querySelectorAll('.dot').forEach(function(d,idx){d.classList.toggle('on', idx===cur)});
   document.getElementById('stage').scrollTop=0;
   startOverlays(PAGES[cur].n);
+  pg.querySelectorAll('img[data-src]:not([src])').forEach(function(img){img.src=img.getAttribute('data-src');});
   document.getElementById('drawer').classList.remove('on');
 }
 function startOverlays(n){
