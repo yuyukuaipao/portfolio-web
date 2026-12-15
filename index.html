@@ -24,8 +24,7 @@ body{background:var(--bg);color:var(--text);font-family:-apple-system,BlinkMacSy
 /* slide: render image + absolute overlays */
 .slide{position:relative;width:100%;border-radius:12px;overflow:hidden;border:1px solid var(--line);background:#fff}
 .slide>img.base{width:100%;display:block;position:relative;z-index:1}
-.slide video.ov{position:absolute;object-fit:cover;z-index:2;background:#000;border-radius:3px;outline:1px solid rgba(255,255,255,.08)}
-#pg18 .slide video.ov,#pg19 .slide video.ov{outline:none}
+.slide video.ov{position:absolute;object-fit:cover;z-index:2;background:#000;border-radius:3px}
 .slide video.bgov{filter:blur(14px);outline:none;background:transparent;object-fit:fill}
 #pg23 .panel-clip{position:absolute;inset:0;z-index:2;pointer-events:none;clip-path:inset(8.78% 3.81% 8.88% 3.75% round 1.63% / 3.25%)}
 #pg23 .panel-clip video.ov{border-radius:0;outline:none;background:transparent;pointer-events:auto}
