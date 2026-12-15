@@ -47,6 +47,12 @@ body{background:var(--bg);color:var(--text);font-family:-apple-system,BlinkMacSy
 #lb.on{display:flex}
 #lb video{max-width:94vw;max-height:92vh;border-radius:8px}
 #lb .close{position:absolute;top:1rem;right:1.4rem;font-size:1.7rem;color:#fff;opacity:.75;cursor:pointer}
+@media (max-width: 720px) and (orientation: portrait){
+  #stage{padding-block:1rem}
+  .page.on{grid-template-rows:auto auto;align-content:safe center}
+  .slide-slot{container-type:normal}
+  .slide-slot>.slide{width:100%}
+}
 </style>
 </head>
 <body>
