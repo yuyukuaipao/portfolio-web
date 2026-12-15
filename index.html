@@ -258,27 +258,65 @@ function lbv(src){
   v.src=src; v.muted=false; v.play().catch(function(){v.muted=true;v.play().catch(function(){})});
   l.classList.add('on');
 }
+var preloadedPage = null;
+function loadSlideImages(page, priority){
+  page.querySelectorAll('img[data-src]').forEach(function(img){
+    img.fetchPriority = priority;
+    if(!img.hasAttribute('src')) img.src = img.getAttribute('data-src');
+  });
+}
+function releaseSlide(page){
+  page.querySelectorAll('video.ov[src]').forEach(function(v){
+    v.pause();
+    v.removeAttribute('src');
+    v.preload = 'metadata';
+    v.load();
+  });
+  page.querySelectorAll('img[data-src][src]').forEach(function(img){
+    if(!img.complete) img.removeAttribute('src');
+  });
+}
+function prepareNext(){
+  if(preloadedPage || cur+1>=PAGES.length) return;
+  var current = document.getElementById('pg'+PAGES[cur].n);
+  if(!current.classList.contains('on')) return;
+  if(Array.from(current.querySelectorAll('img')).some(function(img){return !img.complete;})) return;
+  var active = Array.from(current.querySelectorAll('video.ov'));
+  if(active.some(function(v){
+    if(v.error) return false;
+    return v.getAttribute('data-audio')==='on' && v.paused ? v.readyState<1 : v.paused || v.readyState<3;
+  })) return;
+  preloadedPage = document.getElementById('pg'+PAGES[cur+1].n);
+  loadSlideImages(preloadedPage, 'low');
+  var preloadMode = active.some(function(v){return v.networkState===2;}) ? 'metadata' : 'auto';
+  preloadedPage.querySelectorAll('video.ov:not([src])').forEach(function(v){
+    v.preload = preloadMode;
+    v.src = v.getAttribute('data-src');
+  });
+}
 function go(step){
   var n=cur+step;
   if(n<0||n>=PAGES.length) return;
-  // pause old
-  document.querySelectorAll('#pg'+PAGES[cur].n+' video.ov').forEach(function(v){v.pause(); v.removeAttribute('src'); v.load();});
+  var pg=document.getElementById('pg'+PAGES[n].n);
+  if(n!==cur) releaseSlide(document.getElementById('pg'+PAGES[cur].n));
+  if(preloadedPage && preloadedPage!==pg) releaseSlide(preloadedPage);
+  preloadedPage=null;
   cur=n;
   document.querySelectorAll('.page').forEach(function(el){el.classList.remove('on')});
-  var pg=document.getElementById('pg'+PAGES[cur].n);
   pg.classList.add('on');
   document.getElementById('btnPrev').disabled = cur===0;
   document.getElementById('btnNext').disabled = cur===PAGES.length-1;
   document.querySelectorAll('.dot').forEach(function(d,idx){d.classList.toggle('on', idx===cur)});
   document.getElementById('stage').scrollTop=0;
-  startOverlays(PAGES[cur].n);
-  pg.querySelectorAll('img[data-src]:not([src])').forEach(function(img){img.src=img.getAttribute('data-src');});
+  startOverlays(pg);
+  loadSlideImages(pg, 'auto');
+  prepareNext();
   document.getElementById('drawer').classList.remove('on');
 }
-function startOverlays(n){
-  document.querySelectorAll('#pg'+n+' video.ov').forEach(function(v,i){
+function startOverlays(page){
+  page.querySelectorAll('video.ov').forEach(function(v){
     var src = v.getAttribute('data-src');
-    v.src = src;
+    if(v.getAttribute('src')!==src) v.src = src;
     if (v.getAttribute('data-audio') === 'on') {
       v.muted = false;
       // Try during the page-turn gesture; native controls remain available if autoplay is blocked.
@@ -287,8 +325,10 @@ function startOverlays(n){
     }
     v.muted = true;
     var attempt = function(retries){
+      if(!page.classList.contains('on')) return;
       var pr = v.play();
       if(pr) pr.catch(function(){
+        if(!page.classList.contains('on')) return;
         v.muted=true;
         v.play().catch(function(){ if(retries>0) setTimeout(function(){attempt(retries-1)},400); });
       });
@@ -318,6 +358,9 @@ document.addEventListener('touchend',function(e){
   var dx=e.changedTouches[0].clientX-tsX;
   if(Math.abs(dx)>60) go(dx<0?1:-1);
 },{passive:true});
+['load','loadedmetadata','canplay','playing','error'].forEach(function(eventName){
+  document.getElementById('stage').addEventListener(eventName, prepareNext, true);
+});
 go(0);
 </script>
 </body>
