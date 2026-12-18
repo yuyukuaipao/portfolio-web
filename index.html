@@ -33,10 +33,7 @@ body{background:var(--bg);color:var(--text);font-family:-apple-system,BlinkMacSy
 #pg24 .screen-art .shade{left:-.05%;top:49.77%;width:100%}
 #pg24 .screen-art .dinghai{left:4.66%;top:66.21%;width:16.68%}
 .slide img.cardov{position:absolute;z-index:2;pointer-events:none}
-#pg38 .slide{container-type:inline-size}
-#pg38 .slide::after{content:"";position:absolute;inset:61.2% 0 32.5%;z-index:1;background:#fff;pointer-events:none}
-.contents-link{position:absolute;top:32.9%;height:35%;width:29.6%;z-index:2;border:0;padding:0;border-radius:6px;background:transparent;cursor:pointer;color:#333;font-family:inherit;text-align:left}
-.contents-link span{position:absolute;left:0;top:83.4%;font-size:1.875cqw;line-height:1.2;white-space:nowrap;pointer-events:none}
+.contents-link{position:absolute;top:32.9%;height:35%;width:29.6%;z-index:2;border:0;padding:0;border-radius:6px;background:transparent;cursor:pointer}
 .contents-link:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
 /* text drawer */
 .drawer{position:fixed;left:0;right:0;bottom:0;max-height:46vh;background:rgba(22,22,29,.97);border-top:1px solid var(--line);z-index:60;transform:translateY(100%);transition:transform .25s;padding:1rem 4.5rem;overflow:auto}
@@ -69,9 +66,9 @@ body{background:var(--bg);color:var(--text);font-family:-apple-system,BlinkMacSy
 </div></div></div>
 <div class="page" id="pg38">
 <div class="slide-slot"><div class="slide"><img class="base" width="1920" height="1080" data-src="pages/key-p03.webp" alt="第3页：作品集目录">
-<button type="button" class="contents-link" style="left:4.53125%" onclick="chooseModule(0)"><span>点击查看AIGC方向相关作品集</span></button>
-<button type="button" class="contents-link" style="left:35.05208%" onclick="chooseModule(1)"><span>点击查看平面方向相关作品集</span></button>
-<button type="button" class="contents-link" style="left:65.57292%" onclick="chooseModule(2)"><span>点击查看体验方向作品集</span></button>
+<button type="button" class="contents-link" style="left:4.53125%" aria-label="点击查看AIGC方向相关作品集" onclick="chooseModule(0)"></button>
+<button type="button" class="contents-link" style="left:35.05208%" aria-label="点击查看平面方向相关作品集" onclick="chooseModule(1)"></button>
+<button type="button" class="contents-link" style="left:65.57292%" aria-label="点击查看体验方向作品集" onclick="chooseModule(2)"></button>
 </div></div></div>
 <div class="page" id="pg3">
 <div class="slide-slot"><div class="slide"><img class="base" width="1600" height="900" data-src="pages/page-03.jpg" alt="第3页">
